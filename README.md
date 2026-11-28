@@ -25,7 +25,8 @@ listings. No credentials belong in this public file.
   Click the fox again to disconnect this dapp. Mainnet ENS reverse names are
   forward-verified before display, with an address fallback on failure.
   Four ENS/ETH Breathe icons orbit the button; bundled chain glyphs mark the
-  connected Base, Ethereum, or Optimism network. Text and icons share one rotor,
+  connected network. Base is the ecosystem's chain; Ethereum and Optimism glyphs
+  only label a wallet that is connected elsewhere. Text and icons share one rotor,
   with a reserved icon arc on the same radius, so they stay aligned.
 - **About:** text-only configured sections, links, related dapps, supporter
   contract/token/chain/market links, and optional escrow/PayPal purchase paths.

@@ -86,8 +86,9 @@ and disconnect discard outstanding name lookups. ENS names are mutable display
 identities, never payment destinations or authorization proofs.
 
 The ring shows the verified name (or address prefix), four ENS/ETH Breathe
-icons, and the address suffix. Base, Ethereum, and Optimism have bundled chain
-glyphs replacing four blinking sparks. Unknown chains keep neutral sparks,
+icons, and the address suffix. Base (the ecosystem's chain), Ethereum, and
+Optimism have bundled chain glyphs replacing four blinking sparks; the non-Base
+glyphs only label a wallet connected elsewhere. Unknown chains keep neutral sparks,
 never a guessed chain logo. Full addresses remain available in wallet state
 and the button tooltip.
 Forget removes this head’s session/listeners, not the wallet’s site permissions.
