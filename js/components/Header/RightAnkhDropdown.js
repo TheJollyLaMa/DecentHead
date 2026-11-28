@@ -1,4 +1,6 @@
 const _rightAnkhBase = new URL('../../../', import.meta.url).href;
+// Shared Ommm v1 on Base (DLang docs/Ommm-v1.md). All Decent apps run on Base.
+const BASE_OMMM = '0xD3244Ac3552e983bdf2b9DD5c0FE51410447b778';
 
 class RightAnkhDropdown extends HTMLElement {
   constructor() {
@@ -8,10 +10,10 @@ class RightAnkhDropdown extends HTMLElement {
 
   connectedCallback() {
     const cfg = window.DECENT_CONFIG || {};
-    this._uniswapUrl = cfg.uniswapUrl ||
-      'https://app.uniswap.org/explore/tokens/polygon/0x1a74f818F1b42dBFcE449c7Fa93B107C6e4A2433';
     this._tokenSymbol = cfg.tokenSymbol || 'Ommm';
-    this._tokenAddress = cfg.tokenAddress || '0x1a74f818F1b42dBFcE449c7Fa93B107C6e4A2433';
+    this._tokenAddress = cfg.tokenAddress || BASE_OMMM;
+    this._tokenUrl = cfg.tokenUrl || cfg.uniswapUrl || `https://basescan.org/token/${this._tokenAddress}`;
+    this._rpcUrl = cfg.baseRpcUrl || 'https://mainnet.base.org';
 
     this.shadowRoot.innerHTML = `
       <link rel="stylesheet" href="${_rightAnkhBase}css/header.css" />
@@ -22,9 +24,9 @@ class RightAnkhDropdown extends HTMLElement {
             <div>
               <div class="token-balance">⧉ ⊙ ⚸ ⊙ ⧉</div>
               <div class="dropdown-option">
-                <img src="${_rightAnkhBase}img/Uniswap_Logo.png" alt="Uni" class="dropdown-icon" />
-                <a href="${this._uniswapUrl}" target="_blank">
-                  Buy/Sell ${this._tokenSymbol} on Uniswap
+                <img src="${_rightAnkhBase}img/Ommm.png" alt="" class="dropdown-icon" />
+                <a href="${this._tokenUrl}" target="_blank" rel="noopener noreferrer">
+                  ${this._tokenSymbol} on Base
                 </a>
               </div>
             </div>
@@ -137,13 +139,15 @@ class RightAnkhDropdown extends HTMLElement {
       const signer = await provider.getSigner();
       const address = signer.address;
 
+      // Read from Base directly so the balance is correct whatever network the wallet is on.
+      const base = new ethers.JsonRpcProvider(this._rpcUrl, 8453, { staticNetwork: true });
       const ommm = new ethers.Contract(
         tokenAddress,
         [
           "function balanceOf(address owner) view returns (uint256)",
           "function decimals() view returns (uint8)"
         ],
-        signer
+        base
       );
 
       const [raw, decimals] = await Promise.all([
